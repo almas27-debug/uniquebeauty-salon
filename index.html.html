@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unique Beauty Salon — Islamabad</title>
+<meta name="description" content="Unique Beauty Salon, G-9 Markaz, Islamabad. Hydra facials, keratin treatments, baby lights, mani-pedi and more. Rated 4.6 by 2,178 guests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#3B1E2B;
+    --plum-deep:#26121C;
+    --blush:#E9C7C2;
+    --ivory:#FBF4EE;
+    --gold:#B4884F;
+    --ink:#2A1720;
+    --line: rgba(42,23,32,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .container{
+    max-width:1140px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  ::selection{background:var(--blush); color:var(--plum-deep);}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,244,238,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:1140px; margin:0 auto;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    letter-spacing:0.01em;
+    color:var(--plum-deep);
+  }
+  .brand span{color:var(--gold); font-style:italic;}
+  .nav-links{
+    display:flex; gap:34px;
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    position:relative; padding-bottom:4px;
+    transition:color 0.25s ease;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background:var(--gold);
+    transition:width 0.3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--plum-deep); color:var(--ivory);
+    padding:11px 22px; border-radius:2px;
+    font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase;
+    transition:background 0.25s ease;
+  }
+  .nav-cta:hover{background:var(--gold);}
+  .menu-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--plum-deep);
+    color:var(--ivory);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 10%, rgba(180,136,79,0.28), transparent 60%),
+      radial-gradient(ellipse 50% 60% at 5% 90%, rgba(233,199,194,0.14), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    max-width:1140px; margin:0 auto;
+    padding:110px 32px 90px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:60px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--blush);
+    margin-bottom:26px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--gold);}
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw, 3.7rem);
+    line-height:1.05;
+    font-weight:450;
+  }
+  .hero h1 em{font-style:italic; color:var(--blush);}
+  .hero p.lede{
+    margin-top:24px;
+    font-size:1.08rem;
+    color:rgba(251,244,238,0.78);
+    max-width:46ch;
+  }
+  .hero-cta-row{
+    margin-top:38px;
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--gold); color:var(--plum-deep);
+    padding:15px 30px; border-radius:2px;
+    font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase;
+    font-weight:500;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(180,136,79,0.35);}
+  .btn-ghost{
+    border:1px solid rgba(251,244,238,0.35);
+    padding:14px 26px; border-radius:2px;
+    font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase;
+    transition:border-color 0.25s ease, background 0.25s ease;
+  }
+  .btn-ghost:hover{border-color:var(--gold); background:rgba(180,136,79,0.1);}
+
+  /* rating ticket — signature element */
+  .ticket{
+    position:relative;
+    background:var(--ivory);
+    color:var(--ink);
+    border-radius:4px;
+    padding:34px 30px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    transform:rotate(2.5deg);
+  }
+  .ticket::before, .ticket::after{
+    content:'';
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:22px; height:22px; border-radius:50%;
+    background:var(--plum-deep);
+  }
+  .ticket::before{left:-11px;}
+  .ticket::after{right:-11px;}
+  .ticket .perf{
+    border-top:1.5px dashed var(--line);
+    margin:20px 0;
+  }
+  .ticket-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--gold); font-weight:500;
+  }
+  .stars{color:var(--gold); font-size:1.05rem; letter-spacing:2px; margin:14px 0 6px;}
+  .rating-big{
+    font-family:'Fraunces', serif; font-size:3.1rem; line-height:1;
+    color:var(--plum-deep);
+  }
+  .rating-sub{font-size:0.85rem; color:#7a5f68; margin-top:6px;}
+  .ticket-tags{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-top:6px;
+  }
+  .ticket-tag{
+    font-size:0.72rem;
+    border:1px solid var(--line);
+    padding:5px 10px;
+    border-radius:20px;
+    color:#5c4550;
+  }
+
+  /* ---------- SECTION LABELS ---------- */
+  .section{padding:100px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-eyebrow{
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px; display:block;
+  }
+  .section h2{
+    font-size:clamp(2rem, 3.4vw, 2.7rem);
+    color:var(--plum-deep);
+  }
+  .section p.sub{margin-top:16px; color:#5c4550; max-width:56ch;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--ivory);}
+  .about-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;
+  }
+  .about-figure{
+    position:relative;
+    background:linear-gradient(155deg, var(--blush), #d9a9a2);
+    border-radius:4px;
+    aspect-ratio:4/5;
+    display:flex; align-items:flex-end;
+    padding:26px;
+  }
+  .about-figure .tag{
+    background:var(--plum-deep); color:var(--ivory);
+    padding:14px 18px; border-radius:2px;
+    font-size:0.8rem; letter-spacing:0.04em;
+  }
+  .about-list{list-style:none; margin-top:30px; display:grid; gap:18px;}
+  .about-list li{
+    display:flex; gap:16px; align-items:flex-start;
+    padding-bottom:18px; border-bottom:1px solid var(--line);
+  }
+  .about-list li:last-child{border-bottom:none;}
+  .about-list b{
+    font-family:'Fraunces', serif; font-weight:500;
+    color:var(--plum-deep); min-width:120px; display:inline-block;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--plum-deep); color:var(--ivory);}
+  .services .section-eyebrow{color:var(--blush);}
+  .services h2{color:var(--ivory);}
+  .services p.sub{color:rgba(251,244,238,0.68);}
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:rgba(251,244,238,0.14);
+    border:1px solid rgba(251,244,238,0.14);
+  }
+  .service-card{
+    background:var(--plum-deep);
+    padding:34px 28px;
+    transition:background 0.3s ease;
+  }
+  .service-card:hover{background:#3f2131;}
+  .service-card .count{
+    font-family:'Fraunces', serif; font-style:italic; font-size:0.95rem;
+    color:var(--gold); margin-bottom:14px; display:block;
+  }
+  .service-card h3{font-size:1.2rem; font-weight:450; margin-bottom:10px;}
+  .service-card p{font-size:0.88rem; color:rgba(251,244,238,0.62);}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--ivory);}
+  .review-strip{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;
+  }
+  .review-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:30px;
+    position:relative;
+  }
+  .review-card .quote-mark{
+    font-family:'Fraunces', serif; font-style:italic;
+    font-size:2.6rem; color:var(--blush); line-height:1; display:block; margin-bottom:6px;
+  }
+  .review-card p{font-size:0.94rem; color:#4a3640;}
+  .review-meta{
+    margin-top:20px; display:flex; align-items:center; justify-content:space-between;
+    font-size:0.82rem; color:#8a6c76;
+  }
+  .review-meta b{color:var(--plum-deep); font-weight:500;}
+  .review-stars{color:var(--gold); letter-spacing:1px;}
+
+  .rating-bars{
+    margin-top:60px;
+    display:grid; grid-template-columns:220px 1fr; gap:50px; align-items:center;
+  }
+  .bar-row{display:grid; grid-template-columns:16px 1fr 30px; gap:12px; align-items:center; margin-bottom:10px; font-size:0.82rem; color:#5c4550;}
+  .bar-track{height:7px; background:var(--line); border-radius:6px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--gold); border-radius:6px;}
+  .big-rating-block{text-align:center; border-right:1px solid var(--line); padding-right:40px;}
+  .big-rating-block .num{font-family:'Fraunces', serif; font-size:4rem; color:var(--plum-deep);}
+
+  /* ---------- AMENITIES ---------- */
+  .amenities{background:var(--blush); }
+  .amen-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:34px;
+  }
+  .amen-card{
+    background:var(--ivory);
+    padding:30px 24px;
+    border-radius:4px;
+  }
+  .amen-card .icon{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--plum-deep); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-style:italic; margin-bottom:16px;
+  }
+  .amen-card h3{font-size:1rem; font-weight:500; color:var(--plum-deep); margin-bottom:6px;}
+  .amen-card p{font-size:0.85rem; color:#6b5057;}
+
+  /* ---------- LOCATION / CONTACT ---------- */
+  .visit{background:var(--plum-deep); color:var(--ivory);}
+  .visit-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px;
+  }
+  .visit h2{color:var(--ivory);}
+  .info-row{
+    display:flex; gap:18px; padding:20px 0; border-bottom:1px solid rgba(251,244,238,0.14);
+  }
+  .info-row .label{
+    min-width:100px; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);
+  }
+  .info-row .value{font-size:0.98rem; color:rgba(251,244,238,0.86);}
+  .info-row .value a:hover{color:var(--gold);}
+  .map-frame{
+    border-radius:4px; overflow:hidden;
+    border:1px solid rgba(251,244,238,0.18);
+    background:rgba(251,244,238,0.05);
+    padding:40px 32px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    min-height:320px;
+  }
+  .map-frame .map-eyebrow{font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--blush);}
+  .map-frame h3{margin-top:14px; font-size:1.6rem;}
+  .map-frame p{margin-top:10px; color:rgba(251,244,238,0.65); font-size:0.92rem;}
+  .map-link{
+    margin-top:26px; display:inline-flex; align-items:center; gap:10px;
+    color:var(--gold); font-size:0.88rem; letter-spacing:0.04em;
+    border-bottom:1px solid var(--gold); padding-bottom:3px; width:fit-content;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--plum-deep);
+    border-top:1px solid rgba(251,244,238,0.1);
+    padding:36px 0;
+    color:rgba(251,244,238,0.5);
+    font-size:0.82rem;
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  .footer-row .brand{font-size:1rem;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .nav-links{display:none;}
+    .hero-inner{grid-template-columns:1fr; padding-top:70px;}
+    .ticket{transform:rotate(0); justify-self:center; max-width:360px;}
+    .about-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:1fr;}
+    .review-strip{grid-template-columns:1fr;}
+    .rating-bars{grid-template-columns:1fr; gap:24px;}
+    .big-rating-block{border-right:none; border-bottom:1px solid var(--line); padding-right:0; padding-bottom:24px;}
+    .amen-grid{grid-template-columns:1fr 1fr;}
+    .visit-grid{grid-template-columns:1fr; gap:40px;}
+    .section{padding:70px 0;}
+  }
+  @media (max-width: 480px){
+    .amen-grid{grid-template-columns:1fr;}
+    .hero-inner{padding:80px 20px 60px;}
+    .container{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="brand">Unique <span>Beauty</span> Salon</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a class="nav-cta" href="tel:+923225123701">Call to Book</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">G‑9 Markaz · Islamabad</span>
+      <h1>Beauty, done with <em>uniquely</em> good hands.</h1>
+      <p class="lede">A neighbourhood salon on the 2nd floor of United Plaza, trusted by thousands for hydra facials, keratin treatments, colour, and calm, unhurried pampering.</p>
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="tel:+923225123701">Call +92 322 5123701</a>
+        <a class="btn-ghost" href="https://maps.app.goo.gl/buYpoHr8bDY1gZHz8" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-top">
+        <span>Client Rated</span>
+        <span>2,178 Reviews</span>
+      </div>
+      <div class="stars">★★★★★</div>
+      <div class="rating-big">4.6</div>
+      <div class="rating-sub">Average rating on Google</div>
+      <div class="perf"></div>
+      <div class="ticket-tags">
+        <span class="ticket-tag">Hydra facial</span>
+        <span class="ticket-tag">Cooperative staff</span>
+        <span class="ticket-tag">Keratin treatment</span>
+        <span class="ticket-tag">Mani‑pedi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-figure">
+      <span class="tag">Open Today · Closes 8 PM</span>
+    </div>
+    <div>
+      <span class="section-eyebrow">About the Salon</span>
+      <h2>Where regulars become family.</h2>
+      <p class="sub">Tucked on the second floor of United Plaza, Unique Beauty Salon has built its name one appointment at a time — attentive stylists, honest advice, and results guests come back for. Good for kids, wheelchair accessible, and appointments are recommended.</p>
+      <ul class="about-list">
+        <li><b>Rating</b><span>4.6 out of 5, from 2,178 Google reviews</span></li>
+        <li><b>Hours</b><span>Open daily · Closes 8 PM</span></li>
+        <li><b>Access</b><span>Wheelchair accessible entrance · Restroom on site</span></li>
+        <li><b>Payments</b><span>Debit cards accepted</span></li>
+        <li><b>Good for</b><span>Kids · Walk‑ins welcome, appointments recommended</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">What Guests Ask For Most</span>
+      <h2>Services our clients keep coming back for.</h2>
+      <p class="sub">Pulled straight from what reviewers mention most often — a real snapshot of where this salon shines.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="count">55 mentions</span>
+        <h3>Hydra Facial</h3>
+        <p>Deep‑cleansing, hydrating facials that leave skin visibly refreshed — the most‑praised treatment in the house.</p>
+      </div>
+      <div class="service-card">
+        <span class="count">24 mentions</span>
+        <h3>Keratin Treatment</h3>
+        <p>Smoothing, frizz‑taming keratin sessions guests describe as salon‑quality and long‑lasting.</p>
+      </div>
+      <div class="service-card">
+        <span class="count">10 mentions</span>
+        <h3>Nanoplastia</h3>
+        <p>Gentle, formaldehyde‑free straightening for softer, more manageable hair.</p>
+      </div>
+      <div class="service-card">
+        <span class="count">22 mentions</span>
+        <h3>Hair Dye &amp; Streaking</h3>
+        <p>From baby lights to full colour — precise, natural‑looking work reviewers rave about.</p>
+      </div>
+      <div class="service-card">
+        <span class="count">11 mentions</span>
+        <h3>Mani‑Pedi</h3>
+        <p>Manicures and pedicures finished with genuine attention to detail, every time.</p>
+      </div>
+      <div class="service-card">
+        <span class="count">22 mentions</span>
+        <h3>Waxing</h3>
+        <p>Quick, comfortable waxing appointments handled by an experienced team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">In Their Words</span>
+      <h2>2,178 reviews, one recurring theme.</h2>
+      <p class="sub">A few recent notes from guests, alongside how the full rating breaks down.</p>
+    </div>
+
+    <div class="review-strip">
+      <div class="review-card">
+        <span class="quote-mark">“</span>
+        <p>Wonderful experience with the manicure and pedicure — professional, friendly, and attentive to every detail from start to finish.</p>
+        <div class="review-meta">
+          <span>Sobia Shah</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <span class="quote-mark">“</span>
+        <p>Got baby lights done and I'm obsessed — subtle, natural, sun‑kissed, and the whole appointment felt genuinely relaxing.</p>
+        <div class="review-meta">
+          <span>Zainab Shoukat</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <span class="quote-mark">“</span>
+        <p>Absolutely loved the pedicure and massage — flawless work and pure bliss. Already looking forward to coming back.</p>
+        <div class="review-meta">
+          <span>Syeda Hussian · Local Guide</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rating-bars">
+      <div class="big-rating-block">
+        <div class="num">4.6</div>
+        <div class="stars">★★★★★</div>
+        <div class="rating-sub">2,178 reviews</div>
+      </div>
+      <div>
+        <div class="bar-row"><span>5</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><span>78%</span></div>
+        <div class="bar-row"><span>4</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><span>13%</span></div>
+        <div class="bar-row"><span>3</span><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><span>4%</span></div>
+        <div class="bar-row"><span>2</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span>2%</span></div>
+        <div class="bar-row"><span>1</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span>3%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section amenities">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow" style="color:var(--plum-deep)">Good To Know</span>
+      <h2>Planning your visit.</h2>
+    </div>
+    <div class="amen-grid">
+      <div class="amen-card">
+        <div class="icon">♿</div>
+        <h3>Accessible Entrance</h3>
+        <p>Wheelchair accessible from the ground floor entrance.</p>
+      </div>
+      <div class="amen-card">
+        <div class="icon">🚻</div>
+        <h3>Restroom On Site</h3>
+        <p>Clean facilities available for guests.</p>
+      </div>
+      <div class="amen-card">
+        <div class="icon">📅</div>
+        <h3>Appointments</h3>
+        <p>Recommended — walk‑ins accommodated when possible.</p>
+      </div>
+      <div class="amen-card">
+        <div class="icon">💳</div>
+        <h3>Debit Cards</h3>
+        <p>Debit card payments accepted at checkout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section visit" id="visit">
+  <div class="container visit-grid">
+    <div>
+      <span class="section-eyebrow">Visit Us</span>
+      <h2>Find your way to the chair.</h2>
+      <div class="info-row">
+        <span class="label">Address</span>
+        <span class="value">2nd Floor, United Plaza, G‑9 Markaz, Islamabad, 46000, Pakistan</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Hours</span>
+        <span class="value">Open today · Closes 8 PM</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Phone</span>
+        <span class="value"><a href="tel:+923225123701">+92 322 5123701</a></span>
+      </div>
+      <div class="info-row">
+        <span class="label">Plus Code</span>
+        <span class="value">M2RM+34 Islamabad, Pakistan</span>
+      </div>
+    </div>
+
+    <div class="map-frame">
+      <div>
+        <span class="map-eyebrow">Google Maps</span>
+        <h3>2nd Floor, United Plaza</h3>
+        <p>G‑9 Markaz, Islamabad — open the pin for turn‑by‑turn directions, live hours, and photos.</p>
+      </div>
+      <a class="map-link" href="https://maps.app.goo.gl/buYpoHr8bDY1gZHz8" target="_blank" rel="noopener">Open in Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-row">
+    <span class="brand" style="color:var(--ivory)">Unique Beauty Salon</span>
+    <span>2nd Floor, United Plaza, G‑9 Markaz, Islamabad · +92 322 5123701</span>
+    <span>© 2026 Unique Beauty Salon</span>
+  </div>
+</footer>
+
+</body>
+</html>
